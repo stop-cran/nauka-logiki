@@ -40,6 +40,10 @@ translation**, checked by the translator and reviewer, rather than duplicating i
   counterexample is not an observed incident, and a mismatch establishes neither the correct
   business rule nor a unique repair. The 2026-12-06 extraction review (EN `80927dd`, RU `e1da3e6`)
   grounds these two checks; their shared rationale is in the English contract linked above.
+- Where a reader's question still motivates the essay, preserve its attribution and interrogative
+  status. Withdrawing an answer need not remove the question or a qualification that answers it.
+  Do not turn the question into an endorsed claim. The 2026-12-06 Layer-and-Clock review supplies
+  this case; its shared rationale is in the English guide.
 - A faithful translation of a questionable English argument is not a mistranslation. Report the
   issue for **English review**, with its warrant or unresolved question; do not silently repair
   the philosophy in Russian or reject a faithful critical passage merely for disagreeing with Hegel.
