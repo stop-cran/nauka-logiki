@@ -32,6 +32,14 @@ translation**, checked by the translator and reviewer, rather than duplicating i
   §19 mirror insulated Hegel's physical claims from mechanics; retaining that blanket guardrail
   would reverse the corrected English. Preserve the scientific check and the separate reservation
   about quantitative equilibrium without making either a verdict on the other.
+- Identify a categorial use by its role in the sentence, not by a shared word or stem. Ordinary
+  «основание» need not assert Hegel's Ground. Show the distinction lost or the unsupported inference
+  invited before reporting a category error; retain the glossary for genuinely technical uses.
+- Preserve an example's stated assumptions and hypothetical status. Distinguish an error within
+  those assumptions from a further real-world requirement worth investigating. A proposed
+  counterexample is not an observed incident, and a mismatch establishes neither the correct
+  business rule nor a unique repair. The 2026-12-06 extraction review (EN `80927dd`, RU `e1da3e6`)
+  grounds these two checks; their shared rationale is in the English contract linked above.
 - A faithful translation of a questionable English argument is not a mistranslation. Report the
   issue for **English review**, with its warrant or unresolved question; do not silently repair
   the philosophy in Russian or reject a faithful critical passage merely for disagreeing with Hegel.
@@ -72,9 +80,11 @@ Never batch ahead of the author's authorization.
 выпуска. Прежде чем писать, ищи ответ в самом файле; если он там, всё средство есть одно
 предложение, указывающее на него.
 
-**Схождение двух рецензентов есть знак достоверности** — в том числе когда оба говорят «вырезать»;
-**расхождение — знак идти к источнику или считать по корпусу**, а не выбирать рецензента (обычно
-каждый прав наполовину, а иногда верное средство не принадлежит ни одному из них).
+**Независимое схождение рецензентов задаёт приоритет проверки, а не заменяет обоснование.**
+Проверь общее замечание по источнику или корпусу; исправляй установленный дефект, а неподтверждённое
+замечание отклоняй с причиной, даже если оба рецензента согласны. **Расхождение — знак идти к
+источнику или считать по корпусу**, а не выбирать рецензента; верное средство может не совпасть
+ни с одним из предложенных.
 
 **Rotate reviewer models across rounds.** Use at least two *different vendors* (e.g. Claude + GPT +
 Gemini) over a piece's review life: a **cross-model** pass catches canon and grammar errors a
@@ -255,7 +265,12 @@ Severity tracks **what the reader loses**, not how formal the defect is.
 ## Review output format
 
 1. **Verdict** — publishable? any blockers?
-2. **Verified ✓** — the gates and spot-checks you actually ran (incl. EN↔RU mirror).
+2. **Verified ✓** — the reviewed English and Russian revisions (commits or file hashes for
+   uncommitted work), full-file or changed-span scope, and checks actually run (incl. EN↔RU mirror).
+   Label a bounded recheck as such, not as a fresh full-file pass; identify who rechecked any
+   late edits.
 3. **Findings** — grouped by severity, each marked *fix* or *hold (rationale)*.
+   Preserve the original finding and the reason for a retraction or severity change. Distinguish
+   raw reviewer counts from deduplicated, adjudicated findings.
 4. **Questions** — judgment calls for the author.
 5. **Handoff** — the author applies the agreed fixes; offer to re-review the next iteration.
