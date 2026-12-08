@@ -1,8 +1,8 @@
 # Review checklist & critique loop — *nauka-logiki*
 
 Operational companion to `.github/copilot-instructions.md`. **Single source of truth** for two
-roles: the **translator** self-checking *before submitting*, and the **`translation-reviewer-claude`** +
-**`translation-reviewer-gpt`** agents (a two-vendor review pair).
+roles: the **translator** self-checking *before submitting*, and the **`translation-reviewer-gpt`**,
+**`translation-reviewer-claude`**, and **`translation-reviewer-gemini`** agents (a three-vendor panel).
 Mirrors the English repo's `REVIEW.md`, plus a translation-specific section. Run every
 round.
 
@@ -59,8 +59,8 @@ Report new rule gaps to the author in Questions; amendments need an observed esc
 
 1. **Translator** translates/edits an installment (only after its English is settled), runs the
    mechanical checker, submits.
-2. **Reviewer** — ideally a *different model*; cross-model rounds reliably catch what a single
-   model misses — critiques against this file and the settled English counterpart.
+2. **Independent panel** — GPT 6.2 Astra, Claude Opus 5.5, and Gemini 4 Neon — critiques
+   the same frozen EN/RU pair against this file before seeing competing verdicts.
 3. **Translator** applies genuine fixes *with judgment*, **holds** the rest *with explicit
    rationale*, propagates any canon change to all installments and both READMEs, re-runs the
    checker, and **verifies**.
@@ -71,8 +71,8 @@ Report new rule gaps to the author in Questions; amendments need an observed esc
 Never batch ahead of the author's authorization.
 
 **Вставки в готовый текст возвращают раунд к началу.** Позднее добавление в уже вычитанный выпуск —
-глосса, цитата, абзац в ответ на вопрос автора — **считается сломанным, пока пара рецензентов его
-не увидела**. Это самый надёжный источник дефектов в проекте: из четырёх добавлений к §25 одно было
+глосса, цитата, абзац в ответ на вопрос автора — **считается сломанным, пока рецензенты не проверили
+его в контексте**. Это самый надёжный источник дефектов в проекте: из четырёх добавлений к §25 одно было
 вырезано целиком, три переписаны за два раунда. Типичная беда не ложь, а **столкновение**: вставка
 повторяет то, что готовый текст говорит ниже и лучше, и они начинают расходиться — о характере, о
 причине или об **уровне** одного и того же хода (черновик §25 вёл абсолютизированный случай *вниз*,
@@ -86,31 +86,51 @@ Never batch ahead of the author's authorization.
 
 **Независимое схождение рецензентов задаёт приоритет проверки, а не заменяет обоснование.**
 Проверь общее замечание по источнику или корпусу; исправляй установленный дефект, а неподтверждённое
-замечание отклоняй с причиной, даже если оба рецензента согласны. **Расхождение — знак идти к
+замечание отклоняй с причиной, даже если несколько рецензентов согласны. **Расхождение — знак идти к
 источнику или считать по корпусу**, а не выбирать рецензента; верное средство может не совпасть
 ни с одним из предложенных.
 
-**Rotate reviewer models across rounds.** Use at least two *different vendors* (e.g. Claude + GPT +
-Gemini) over a piece's review life: a **cross-model** pass catches canon and grammar errors a
-same-model pass tends to *rationalize away* (a cross-model pass caught «степенное отношение» and
-«категориальный дом»); a **same-model regression** pass catches consistency drift from the previous
-round's own edits. Run reviewers at high/xhigh reasoning with long context (the full translation +
-settled English + every cross-referenced sibling + both READMEs at once). Enforce routing
-operationally where the interface supports it (Copilot CLI `/subagents`, `/model`); otherwise rotation
-is a manual discipline.
+**Default to three independent reviewers.** Run `translation-reviewer-gpt` (**GPT 6.2 Astra**),
+`translation-reviewer-claude` (**Claude Opus 5.5**), and `translation-reviewer-gemini` (**Gemini 4 Neon**)
+on identical whole-file briefs and the same frozen EN/RU pair. Gemini is a standing member, not
+only a tie-breaker. Each reviewer records its own findings before seeing competing reports or
+the coordinator's adjudication. Name changes of revision by commit or file hash.
 
-**Хотя бы один рецензент ≠ модель автора.** При первой вычитке (проход вширь) хотя бы один рецензент
-должен отличаться от модели, которой выпуск был *написан*; одновендорный рецензент всё равно полезен
-как **регрессионный / дополнительный** проход (ловит дрейф, внесённый правками прошлого раунда).
-Закреплённая пара Claude + GPT гарантирует это для черновика, написанного на GPT, Claude или Gemini:
-каким бы вендором ни писал автор, хотя бы один из двух рецензентов отличается. Маршрутизация —
-**единственный источник истины** в `.github/copilot/settings.json` (`subagents.agents.<name>`):
-`translation-reviewer-claude` (Claude Opus 5.5) и `translation-reviewer-gpt` (GPT-6 Astra), оба при `xhigh` +
-`long_context`. У них разделение труда — Claude чаще ловит структуру, перенос канона и регрессионный
-дрейф; GPT — идиоматику и качество перевода, — поэтому при первой вычитке запускай **обоих** (проход
-вширь), а затем, после правок, — одновендорный **регрессионный** проход, пока раунд не станет чистым.
-Добавь третьего агента на Gemini как тай-брейкер / гарантированный кросс-модельный проход, когда автор
-сам на GPT или Claude.
+The CLI routing is in `.github/copilot/settings.json` under `subagents.agents.<name>`, at `xhigh`
+and `long_context`. For nested Copilot app sessions, explicitly select the corresponding model,
+reasoning effort and context tier at creation; the CLI routing file does not configure those
+sessions. Report unavailable models or settings rather than silently substituting. Prefer nested
+app sessions to hidden CLI processes for long-running review.
+
+**Хотя бы один рецензент ≠ модель автора.** Сохраняй кросс-модельную проверку и регрессионный
+проход, но не приписывай модели постоянной специальности на основании нескольких раундов.
+После правок проверь затронутые замечания и прочти исправленный текст последовательно.
+Ограниченный повторный разбор называй ограниченным; не начинай три новые полные вычитки ради
+Low / Optional стилистической полировки.
+
+## Local review-value record
+
+After adjudication, keep a small record in ignored `.review-observations/`, or point to the
+authoritative bilingual record in the English checkout. Do not duplicate that record in the
+published translation. A read-only reviewer may save its own report in session artifacts;
+the coordinator owns the local record and does not disclose it during independent review.
+
+Record the EN/RU hashes, scope, reviewer/session and actual model when known, original finding IDs
+and severities, evidence, final disposition and rationale, and the specific edit or decision
+produced. Distinguish new accepted findings, independent confirmation of known issues, already-fixed
+findings, optional/declined proposals, and incorrect or unsupported findings. Include report
+corrections and repair-induced regressions. Preserve original reports and dated corrections.
+
+Use the pre-review baseline to assess novelty; count deduplicated outcomes rather than objections
+or agreement. Record time/cost only when observed, with unknown left unknown. Separate accepted
+fixes from applied and rechecked fixes. One round is not a model ranking.
+
+**Grounding, §33 (2026-12-08).** The extra review added an English antecedent correction and Russian
+reading improvements but independently repeated already-known Marx terminology findings. Its own
+report needed corrections. Count source quotations separately from book titles, mention-quotes
+and translator glosses; disclose digital/OCR normalization and do not claim print collation from
+transcription matching. The shared policy is in
+[English REVIEW.md](https://github.com/stop-cran/science-of-logic/blob/master/REVIEW.md#local-review-value-record).
 
 ## How to review (discipline)
 

@@ -29,9 +29,11 @@ asserts what its English counterpart was rewritten to deny. The mechanical gates
 parity, references, and line counts, so don't spend a round re-deriving them, and don't report a
 finding whose whole content is a preferred synonym. Run the mechanical gate
 before submitting: `node tools/check-synopsis.js` (resolves `markdown-it` from the sibling
-`science-of-logic` repo if not installed locally). The `translation-reviewer-claude` and
-`translation-reviewer-gpt` custom agents in
-`.github/agents/` encode the review-only reviewer role (a two-vendor pair).
+`science-of-logic` repo if not installed locally). The `translation-reviewer-gpt`,
+`translation-reviewer-claude`, and `translation-reviewer-gemini` custom agents in `.github/agents/`
+form the default independent panel: **GPT 6.2 Astra, Claude Opus 5.5, and Gemini 4 Neon**.
+Use all three for the first breadth pass on the same frozen EN/RU pair; use bounded rechecks
+after fixes. Routing and the local review-value record are specified in `REVIEW.md`.
 
 For translation as well as review, apply [Attribution and critique](../REVIEW.md#attribution-and-critique):
 it points to the shared philosophical contract and defines the Russian preservation checks.
