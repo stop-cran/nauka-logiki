@@ -95,6 +95,8 @@ Never batch ahead of the author's authorization.
 on identical whole-file briefs and the same frozen EN/RU pair. Gemini is a standing member, not
 only a tie-breaker. Each reviewer records its own findings before seeing competing reports or
 the coordinator's adjudication. Name changes of revision by commit or file hash.
+An author-authorized departure from whole-file coverage must follow
+[Bounded facet reviews](#bounded-facet-reviews), not silently change a generalist's brief.
 
 The CLI routing is in `.github/copilot/settings.json` under `subagents.agents.<name>`, at `xhigh`
 and `long_context`. For nested Copilot app sessions, explicitly select the corresponding model,
@@ -107,6 +109,84 @@ app sessions to hidden CLI processes for long-running review.
 После правок проверь затронутые замечания и прочти исправленный текст последовательно.
 Ограниченный повторный разбор называй ограниченным; не начинай три новые полные вычитки ради
 Low / Optional стилистической полировки.
+
+## Bounded facet reviews
+
+**Optional, model-neutral, and explicitly scoped.** The default remains three independent
+whole-file reviewers. With the author's authorization, use a facet as a supplement or split an
+unfinished broad assignment into separate facet sessions. Do not automatically launch all four
+facets, assign a vendor a permanent specialty, or infer a provider failure from an unfinished run.
+For a recovery replacement, retain at least two independent whole-file reviews on the same
+revision, including cross-model scrutiny of the author. Record the changed coverage plan and any
+missing generalist; several facet reports are neither a completed generalist review nor extra
+independent vendors. If this overlap is unavailable, surface the coverage gap instead of claiming
+the normal panel is complete.
+
+Use the smallest relevant set of prompts:
+
+| Facet prompt | Owned question |
+|---|---|
+| [translation-reviewer-argument](.github/agents/translation-reviewer-argument.agent.md) | Does the Russian preserve the English inference, owner, scope, concessions, and warrant? |
+| [translation-reviewer-language](.github/agents/translation-reviewer-language.agent.md) | Is the Russian idiomatic in the chosen register without changing the English thought? |
+| [translation-reviewer-sources](.github/agents/translation-reviewer-sources.agent.md) | Are Russian quotations, paraphrases, editions, and consultation claims accurately distinguished? |
+| [translation-reviewer-science](.github/agents/translation-reviewer-science.agent.md) | Does the Russian preserve the scientific distinctions and strength of the English claims? |
+
+These prompts have no model pin. When covering a named panel member's assignment, explicitly
+select that member's model, effort, and context settings using the routing above; settings keyed
+to a generalist's name do not automatically apply to a new facet agent. Record actual routing
+when known and disclose unavailable settings. A standalone supplemental facet does not silently
+inherit a panel identity.
+
+**Coordinator supplies a bounded packet.** Name the immutable manuscript path and hash (both
+EN and RU for translation), the single facet, assigned sections or line ranges, permitted context
+and source access, and a private report path. Supply mechanical results for those same hashes;
+an installment-only gate does not cover an essay or prove mirror parity. Distinguish inherited
+out-of-scope failures from failures in the assigned text. Keep peer reports, prior adjudication,
+and private reasoning out of an independent breadth brief. Rechecks instead receive the accepted
+finding IDs, exact repairs, new frozen hashes, and the context needed to test them.
+
+**Reviewer execution contract.**
+
+- Remain review-only: do not edit or stage repository files. Save a report in session artifacts.
+  Verify input identity; do not substitute a changing working file for the named snapshot.
+- Read the assigned span sequentially with enough surrounding argument to resolve antecedents
+  and qualifications. A line boundary is not permission to clip the evidence. Route a material
+  out-of-facet concern as a Question rather than silently taking on another full review.
+- Save coverage, provisional findings, and unresolved Questions early and after each assigned
+  section. Record factual progress, not private reasoning. Revisit a candidate only for new
+  evidence or a specific unresolved check; do not repeatedly restart the same enumeration.
+  If interrupted, the saved report must say what remains unread.
+- Check source and transmission permissions before acquiring or passing source evidence. A public
+  URL, an available local file, or permission to review a manuscript does not authorize uploading
+  its source editions. Do not fetch an alternate copy to bypass a local-only restriction.
+  This evidence rule also governs generalists. Use the source-consultation entry point and report
+  inaccessible loci; a corpus parallel or string match is not independent contextual verification.
+- An unverified source-conditioned suspicion belongs in Questions, with the exact missing
+  evidence, not in Findings as an established defect. A separately demonstrable disclosure or
+  attribution inconsistency can still be a finding. Do not call OCR consultation print collation,
+  edition differences mistranslations, or quotation accuracy proof of philosophical warrant.
+- Use the existing severity rubric and output format. Qualify the verdict by facet and actual
+  coverage; distinguish complete, partial, blocked, and bounded-recheck reports. Include stable
+  finding IDs, file/line evidence, and a proposed fix or reasoned hold. Do not issue a whole-piece
+  publication verdict from one facet or treat missing checks as passes.
+
+**Coordinator closes the seams.** Wait for the independent reports before sharing findings;
+preserve their originals, deduplicate against the recorded baseline, and adjudicate rather than
+vote-count. Preserve source limits and reasoned holds. Freeze each repair candidate at a new path;
+never overwrite a snapshot still cited by a report. Have accepted fixes independently rechecked
+at their affected loci, and retain an independent sequential whole-file integration pass across the amended
+argument. Record who performed each pass and rerun the applicable mechanical gates. A new
+substantive insertion still follows the settled-prose rule. Stop when no confirmed
+Blocker/High/Medium remains and accepted repairs are rechecked; do not restart taste rounds.
+An unresolved required source check remains an explicit limit, not a clean certification.
+
+**Grounding, 2026-12-14 — add/qualify:** in the Concept in Nature translation review, an unfinished
+broad Gemini assignment repeatedly revisited candidates across several domains. Four separately
+scoped assignments saved argument, language, attribution, and science reports; accepted repairs
+then received bounded rechecks, alongside the retained GPT/Claude whole-file reports. This supports
+an authorized recovery option and durable reporting, not a diagnosis of the interruption or a
+general claim that facets outperform overlapping generalists. Report and source-access limits
+remain in the private bilingual record, not in published prompts.
 
 ## Local review-value record
 
