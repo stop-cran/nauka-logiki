@@ -8,6 +8,12 @@ installment in structure, argument, and house style. The translation is faithful
 preserves an elevated, slightly archaic academic register (in the tradition of E. Ilyenkov
 and the Lenin notebooks).
 
+## Правило основной ветки
+
+В этом репозитории и английском `science-of-logic` основной веткой GitHub служит `main`.
+Локальную основную ветку следует держать отслеживающей `origin/main`; не создавать и не
+отправлять `master`.
+
 ## Workflow (do not skip or reorder)
 
 Translate an installment **only after** its English counterpart is settled. Then:

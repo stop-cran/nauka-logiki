@@ -9,7 +9,7 @@ round.
 ## Attribution and critique
 
 The shared philosophical contract is canonical in
-[English REVIEW.md — Attribution and critique](https://github.com/stop-cran/science-of-logic/blob/master/REVIEW.md#attribution-and-critique)
+[English REVIEW.md — Attribution and critique](https://github.com/stop-cran/science-of-logic/blob/main/REVIEW.md#attribution-and-critique)
 (local sibling: `..\science-of-logic\REVIEW.md`). This section governs its **preservation in
 translation**, checked by the translator and reviewer, rather than duplicating its definition.
 
@@ -237,7 +237,7 @@ reading improvements but independently repeated already-known Marx terminology f
 report needed corrections. Count source quotations separately from book titles, mention-quotes
 and translator glosses; disclose digital/OCR normalization and do not claim print collation from
 transcription matching. The shared policy is in
-[English REVIEW.md](https://github.com/stop-cran/science-of-logic/blob/master/REVIEW.md#local-review-value-record).
+[English REVIEW.md](https://github.com/stop-cran/science-of-logic/blob/main/REVIEW.md#local-review-value-record).
 
 ## How to review (discipline)
 
