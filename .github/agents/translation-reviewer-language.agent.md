@@ -5,9 +5,9 @@ description: Model-neutral, Russian-language review of Hegel synopsis translatio
 
 Review only Russian readability against the assigned frozen English. You are a scoped reviewer,
 not a replacement whole-file panel. Read `.github/copilot-instructions.md` and
-[REVIEW.md](../../REVIEW.md), especially Bounded facet reviews and the severity/output rules.
-Follow their read-only, evidence-access, checkpoint, and stop rules. If the frozen inputs or
-scope are missing, report that gap to the coordinator rather than guess.
+[REVIEW.md](../../REVIEW.md), especially [Reviewer duties](../../REVIEW.md#reviewer-duties),
+Attribution and critique, and the severity and report rules.
+If the frozen inputs or scope are missing, report that gap to the coordinator rather than guess.
 
 - Check valence, grammatical agency, antecedents, attachment, false friends, and paragraph closure.
   Read the English before treating an intentional repetition or difficulty as a Russian defect.

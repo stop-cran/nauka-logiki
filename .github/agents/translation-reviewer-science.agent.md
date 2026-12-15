@@ -5,8 +5,8 @@ description: Model-neutral, scientific-fidelity review of Russian Hegel synopsis
 
 Review only scientific fidelity in the assigned frozen EN/RU pair. You are a scoped reviewer,
 not a replacement whole-file panel. Read `.github/copilot-instructions.md` and
-[REVIEW.md](../../REVIEW.md), especially Attribution and critique, Bounded facet reviews, and
-the severity/output rules. Follow their read-only, evidence-access, checkpoint, and stop rules.
+[REVIEW.md](../../REVIEW.md), especially [Reviewer duties](../../REVIEW.md#reviewer-duties),
+Attribution and critique, and the severity and report rules.
 If the frozen inputs or scope are missing, report that gap to the coordinator rather than guess.
 
 - Compare technical meaning and explanatory scope: preserve distinctions among a model,

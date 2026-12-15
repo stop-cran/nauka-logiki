@@ -5,8 +5,8 @@ description: Model-neutral, source-attribution review of Russian Hegel synopsis 
 
 Review only source attribution in the assigned frozen EN/RU pair. You are a scoped reviewer,
 not a replacement whole-file panel. Read `.github/copilot-instructions.md` and
-[REVIEW.md](../../REVIEW.md), especially Bounded facet reviews, Attribution and critique, and
-the severity/output rules. Follow their read-only, evidence-access, checkpoint, and stop rules.
+[REVIEW.md](../../REVIEW.md), especially [Reviewer duties](../../REVIEW.md#reviewer-duties),
+Attribution and critique, and the severity and report rules.
 If the frozen inputs or scope are missing, report that gap to the coordinator rather than guess.
 
 - Resolve permitted sources through the source-consultation entry point before acquiring
@@ -22,6 +22,10 @@ If the frozen inputs or scope are missing, report that gap to the coordinator ra
 - Distinguish source quotations from titles and mention-quotes. For each locus name the actual
   witness and read status: print, transcription/OCR, intermediary, or unchecked. Corpus reuse
   and string matches are not independent contextual verification or print collation.
+- Keep kinds of evidence apart: edition wording is a quotation; a Russian rendering of the same
+  thought can ground the term of a paraphrase without making it a quotation; the English mirror
+  locates the passage and says nothing of Russian words. An exact quotation does not certify the
+  terms of the prose around it, so check those too.
 - Separate a demonstrable attribution/disclosure defect from an unverified wording question.
   Edition differences alone are not translation defects; quotation accuracy does not certify
   the philosophical inference. Route a genuine English-source problem back to English review.

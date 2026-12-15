@@ -5,7 +5,7 @@
 > Это перевод на русский язык конспекта, оригинал которого ведётся параллельно по-английски в репозитории `science-of-logic`. Слово «конспект» выбрано сознательно — в созвучии с «Конспектом книги Гегеля „Наука логики“» Ленина, которому конспект многим обязан.
 
 **Работа с источниками:** общий навык
-[`source-consultation`](https://github.com/stop-cran/book-skills/blob/main/.github/skills/source-consultation/SKILL.md)
+[`source-consultation`](https://github.com/stop-cran/ai-knowledge/blob/main/.github/skills/source-consultation/SKILL.md)
 помогает найти нужное издание, сопоставить контексты и сохранить свидетельства отдельно
 от их толкования. Начни с [инструкций по проверке цитат](.github/copilot-instructions.md#проверка-цитаты):
 там указаны локальные привязки и правила атрибуции; результат поиска ещё не проверяет цитату.
