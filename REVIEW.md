@@ -59,7 +59,7 @@ Report new rule gaps to the author in Questions; amendments need an observed esc
 
 1. **Translator** translates/edits an installment (only after its English is settled), runs the
    mechanical checker, submits.
-2. **Independent panel** — GPT 6.2 Astra, Claude Opus 5.5, and Gemini 4 Neon — critiques
+2. **Independent panel** — GPT 6.3 Astra, Claude Opus 5.5, and Gemini 4 Carbon — critiques
    the same frozen EN/RU pair against this file before seeing competing verdicts.
 3. **Translator** applies genuine fixes *with judgment*, **holds** the rest *with explicit
    rationale*, propagates any canon change to all installments and both READMEs, re-runs the
@@ -90,8 +90,8 @@ Never batch ahead of the author's authorization.
 источнику или считать по корпусу**, а не выбирать рецензента; верное средство может не совпасть
 ни с одним из предложенных.
 
-**Default to three independent reviewers.** Run `translation-reviewer-gpt` (**GPT 6.2 Astra**),
-`translation-reviewer-claude` (**Claude Opus 5.5**), and `translation-reviewer-gemini` (**Gemini 4 Neon**)
+**Default to three independent reviewers.** Run `translation-reviewer-gpt` (**GPT 6.3 Astra**),
+`translation-reviewer-claude` (**Claude Opus 5.5**), and `translation-reviewer-gemini` (**Gemini 4 Carbon**)
 on identical whole-file briefs and the same frozen EN/RU pair. Gemini is a standing member, not
 only a tie-breaker. Each reviewer records its own findings before seeing competing reports or
 the coordinator's adjudication. Name changes of revision by commit or file hash.
@@ -99,7 +99,7 @@ An author-authorized departure from whole-file coverage must follow
 [Bounded facet reviews](#bounded-facet-reviews), not silently change a generalist's brief.
 
 The CLI routing is in `.github/copilot/settings.json` under `subagents.agents.<name>`, at `xhigh`
-and `long_context`. For nested Copilot app sessions, explicitly select the corresponding model,
+and `long_context` (Gemini 4 Carbon: `high`, its maximum effort). For nested Copilot app sessions, explicitly select the corresponding model,
 reasoning effort and context tier at creation; the CLI routing file does not configure those
 sessions. Report unavailable models or settings rather than silently substituting. Prefer nested
 app sessions to hidden CLI processes for long-running review.

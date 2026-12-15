@@ -31,7 +31,7 @@ finding whose whole content is a preferred synonym. Run the mechanical gate
 before submitting: `node tools/check-synopsis.js` (resolves `markdown-it` from the sibling
 `science-of-logic` repo if not installed locally). The `translation-reviewer-gpt`,
 `translation-reviewer-claude`, and `translation-reviewer-gemini` custom agents in `.github/agents/`
-form the default independent panel: **GPT 6.2 Astra, Claude Opus 5.5, and Gemini 4 Neon**.
+form the default independent panel: **GPT 6.3 Astra, Claude Opus 5.5, and Gemini 4 Carbon**.
 Use all three for the first breadth pass on the same frozen EN/RU pair; use bounded rechecks
 after fixes. Routing and the local review-value record are specified in `REVIEW.md`.
 Author-authorized supplements or recovery from an unfinished broad review can use
