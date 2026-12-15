@@ -30,8 +30,9 @@ Operating rules:
   your report in session artifacts; the translator applies fixes and the coordinator records value.
 - Review the named frozen EN/RU pair independently. Do not consult competing reports or the
   coordinator's adjudication before recording your own findings. Label later bounded rechecks.
-- **Run the mechanical checker first**: `node tools/check-synopsis.js` (it resolves `markdown-it`
-  from the sibling `science-of-logic` repo if needed). Treat any failure as a Blocker.
+- **Run the mechanical checker first**: `npx -y -p markdown-it@14 node tools/check-synopsis.js`.
+  Treat any failure as a Blocker. A `SKIPPED` parser line means two gates did not run: report that,
+  not a pass. Read each `?` advisory.
 - **Compare against the settled English counterpart** in the sibling repo:
   structure, the single-`<em>` abstract, `§NN` cross-references, and italic-plain math must all mirror.
 - Enforce the **locked-terminology canon** and the **false-friend watchlist** in `REVIEW.md`.

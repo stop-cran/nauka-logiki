@@ -29,8 +29,8 @@ asserts what its English counterpart was rewritten to deny. The mechanical gates
 parity, README filename entries, the listed `§NN, IV`-style heading loci (when `markdown-it` is
 available), and line counts, so don't spend a round re-deriving them, and don't report a
 finding whose whole content is a preferred synonym. Run the mechanical gate
-before submitting: `node tools/check-synopsis.js` (resolves `markdown-it` from the sibling
-`science-of-logic` repo if not installed locally). The `translation-reviewer-gpt`,
+before submitting: `npx -y -p markdown-it@14 node tools/check-synopsis.js` (a `SKIPPED` parser
+line means two gates did not run; that is not a pass). The `translation-reviewer-gpt`,
 `translation-reviewer-claude`, and `translation-reviewer-gemini` custom agents in `.github/agents/`
 form the default independent panel: **GPT 6.3 Astra, Claude Opus 5.5, and Gemini 4 Carbon**.
 Use all three for the first breadth pass on the same frozen EN/RU pair; use bounded rechecks

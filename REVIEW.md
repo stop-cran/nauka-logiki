@@ -196,7 +196,10 @@ preserve their originals, deduplicate against the recorded baseline, and adjudic
 vote-count. Preserve source limits and reasoned holds. Freeze each repair candidate at a new path;
 never overwrite a snapshot still cited by a report. Have accepted fixes independently rechecked
 at their affected loci, and retain an independent sequential whole-file integration pass across the amended
-argument. Record who performed each pass and rerun the applicable mechanical gates. A new
+argument. The integration pass owns every summary of an amended claim — the abstract, the README
+entry, recaps later in the installment and in the Кода, and the inbound reports that
+`list-inbound.js` lists (§27 round, 2026-12-15: all three of the English integration pass's unique
+findings were such summaries). Record who performed each pass and rerun the applicable mechanical gates. A new
 substantive insertion still follows the settled-prose rule. Stop when no confirmed
 Blocker/High/Medium remains and accepted repairs are rechecked; do not restart taste rounds.
 An unresolved required source check remains an explicit limit, not a clean certification.
@@ -256,6 +259,11 @@ transcription matching. The shared policy is in
   Two defects of this class have been found — the same Hegel quotation rendered two ways
   (06:11 vs 27:107) and a two-part procedure whose second term drifted (25:119 vs 27:39).
   Neither is visible from the English side or from any gate.
+- **When a synced change alters what an installment asserts, list its inbound citations.**
+  `node tools/list-inbound.js NN` prints every sentence in the other installments, the essays and
+  the README that cites §NN or links its file. Each must mirror the English counterpart's repair,
+  or have been checked and found to need none; a stale inbound report is the English §04:120
+  Blocker of the §27 round over again.
 - **A reviewer can be right that the Russian reads badly and wrong to change it**, when the
   English reads the same way by design — a doubled *precise/exactly*, a deliberately repeated
   verb. Check the English before repairing the Russian; the mirror, not Russian euphony, governs.
@@ -294,12 +302,15 @@ a written warrant. That, not a falling count, is when to stop.
 
 ## 1 — Mechanical gates (must be green)
 
-Run from the repo root (resolves `markdown-it` from the sibling `science-of-logic` repo if it
-isn't installed locally):
+Run from the repo root:
 
 ```
-node tools/check-synopsis.js
+npx -y -p markdown-it@14 node tools/check-synopsis.js
 ```
+
+The checker resolves `markdown-it` locally, from the sibling `science-of-logic` repo, or from the
+package npx installed, and prints `markdown-it: <version> from <path>`; a plain
+`node tools/check-synopsis.js` works when either of the first two is present.
 
 For every Section III installment (NN ≥ 10) it checks: **abstract = a single outer `<em>` span**
 (a trailing `**bold**` term or stray `*` dropping outside the span is the usual cause); section
@@ -309,13 +320,16 @@ numbered installments it also checks **cross-reference loci**: an explicit `§NN
 Roman labels matched literally and fenced code, HTML comments and inline code ignored on both
 sides. This needs the same parser as the abstract check. Without it both checks print `SKIPPED`
 (the skip alone does not fail the run), so read the receipt: it must show `abstract check: markdown-it
-(precise)` and `cross-reference check: markdown-it …`. The check proves only that the heading
+(precise)` and `cross-reference check: markdown-it …`. A receipt still showing `SKIPPED` means those
+two gates did not run — fix the environment and rerun rather than reporting PASS. The check proves only that the heading
 exists. It does not check other locators (`§NN`, `§§33, 34`, `§NN Кода`, the letter in
 `§04, II.B`) or what the target says: verify those and every claim about a sibling against the
 passage. The checker also enforces
 the **canon denylist** (`tools/canon-denylist.json`) across installments **and** the README — locked
 terms like «степенное отношение», «дом/седалище» (→ «средоточие»), «впечатлительный», stray `ℏ` fail
-mechanically. Wire it to run on every commit: `git config core.hooksPath .githooks` (runs the
+mechanically. Lines marked `?` are **advisories** and do not fail the run: a rule marked
+`"advisory": true` flags wording that is usually a defect but can be legitimate, such as narrating
+the corpus's own repair («в прежней редакции», «свод прежде называл»). Read each and decide. Wire it to run on every commit: `git config core.hooksPath .githooks` (runs the
 committed `.githooks/pre-commit`).
 
 **Плюс разбор зеркальности — чекер его не делает.** Строки соответствуют английскому 1:1, поэтому
