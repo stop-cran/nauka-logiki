@@ -30,7 +30,7 @@ parity, README filename entries, the listed `§NN, IV`-style heading loci (when 
 available), and line counts, so don't spend a round re-deriving them, and don't report a
 finding whose whole content is a preferred synonym. Run the mechanical gate
 before submitting: `npx -y -p markdown-it@14 node tools/check-synopsis.js` (a `SKIPPED` parser
-line means two gates did not run; that is not a pass). The `translation-reviewer-gpt`,
+line means a gate did not run; that is not a pass). The `translation-reviewer-gpt`,
 `translation-reviewer-claude`, and `translation-reviewer-gemini` custom agents in `.github/agents/`
 form the default independent panel: **GPT 6.3 Astra, Claude Opus 5.5, and Gemini 4 Carbon**.
 Use all three for the first breadth pass on the same frozen EN/RU pair; use bounded rechecks

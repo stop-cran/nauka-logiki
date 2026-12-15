@@ -31,7 +31,7 @@ Operating rules:
 - Review the named frozen EN/RU pair independently. Do not consult competing reports or the
   coordinator's adjudication before recording your own findings. Label later bounded rechecks.
 - **Run the mechanical checker first**: `npx -y -p markdown-it@14 node tools/check-synopsis.js`.
-  Treat any failure as a Blocker. A `SKIPPED` parser line means two gates did not run: report that,
+  Treat any failure as a Blocker. A `SKIPPED` parser line means a gate did not run: report that,
   not a pass. Read each `?` advisory.
 - **Compare against the settled English counterpart** in the sibling repo:
   structure, the single-`<em>` abstract, `§NN` cross-references, and italic-plain math must all mirror.
