@@ -16,6 +16,10 @@ translation**, checked by the translator and reviewer, rather than duplicating i
 - Preserve the English claim's **owner, scope, and warrant**: do not turn our methodological
   inference into Hegel's reported statement, or a criticism of a particular verdict into a denial
   of his method. Preserve concessions and the distinction between a result and its further limits.
+- Preserve the English scope markers. Where the English widens or narrows its subject (the
+  opening of the whole Logic versus beginnings in general), the Russian must neither drop the
+  marker nor let a pronoun or qualifier carry the narrow claim into the wide one. The shared
+  rationale and the 2026-12-15 case are in the English contract linked above.
 - Check the grammatical owner of a criterion as well as the owner of a quotation. Apply the
   ambiguity checks in `.github/copilot-instructions.md`; a fluent possessive can change the argument.
 - Preserve distinctions between entry, justification, and historical conditions where the English
@@ -104,6 +108,21 @@ reasoning effort and context tier at creation; the CLI routing file does not con
 sessions. Report unavailable models or settings rather than silently substituting. Prefer nested
 app sessions to hidden CLI processes for long-running review.
 
+**Run each reviewer as its own child session.** In the Copilot app, create every generalist and
+facet with `create_session` as a child of the coordinating session, one reviewer per session and
+named for the piece and the reviewer (for example `§NN review — GPT`), rather than as a hidden
+CLI subagent. The author can then open each session, watch its progress, and read what it did;
+the coordinator can read a quiet reviewer's live `activity` before concluding it has stalled.
+A child starts without this conversation, so its kickoff must stand alone: the frozen EN/RU
+paths and hashes, the prompt it follows, the permitted evidence, and the report path, with peer
+reports and adjudication left out of an independent brief. Record each session id, the requested
+model and the observed one (unknown if unavailable) in the local record, and keep the sessions as
+evidence until the round is closed. Resume an interrupted reviewer by messaging the same session
+so it continues from the last checkpoint its saved report verifies; if none is verified, record
+the missing coverage and restart from the frozen brief or follow the recovery rule under
+[Bounded facet reviews](#bounded-facet-reviews). A recheck or continuation by the same session is
+not a fresh review; start the sequential integration pass in a fresh session.
+
 **Хотя бы один рецензент ≠ модель автора.** Сохраняй кросс-модельную проверку и регрессионный
 проход, но не приписывай модели постоянной специальности на основании нескольких раундов.
 После правок проверь затронутые замечания и прочти исправленный текст последовательно.
@@ -165,6 +184,8 @@ finding IDs, exact repairs, new frozen hashes, and the context needed to test th
   evidence, not in Findings as an established defect. A separately demonstrable disclosure or
   attribution inconsistency can still be a finding. Do not call OCR consultation print collation,
   edition differences mistranslations, or quotation accuracy proof of philosophical warrant.
+  Before saving, sort each finding by its premise: if it depends on what a source says at a locus
+  you did not read in the witness named, move it to Questions.
 - Use the existing severity rubric and output format. Qualify the verdict by facet and actual
   coverage; distinguish complete, partial, blocked, and bounded-recheck reports. Include stable
   finding IDs, file/line evidence, and a proposed fix or reasoned hold. Do not issue a whole-piece
@@ -179,6 +200,9 @@ argument. Record who performed each pass and rerun the applicable mechanical gat
 substantive insertion still follows the settled-prose rule. Stop when no confirmed
 Blocker/High/Medium remains and accepted repairs are rechecked; do not restart taste rounds.
 An unresolved required source check remains an explicit limit, not a clean certification.
+Adjudicate a source-conditioned finding on its premise, not on its proposed wording: check the
+premise against the permitted witness, and record when an accepted repair rests on grounds other
+than the reviewer's.
 
 **Grounding, 2026-12-14 — add/qualify:** in the Concept in Nature translation review, an unfinished
 broad Gemini assignment repeatedly revisited candidates across several domains. Four separately
@@ -279,7 +303,16 @@ node tools/check-synopsis.js
 
 For every Section III installment (NN ≥ 10) it checks: **abstract = a single outer `<em>` span**
 (a trailing `**bold**` term or stray `*` dropping outside the span is the usual cause); section
-skeleton `## I.` … `## Кода`; **no LaTeX math**; a **README entry** links the file. It also enforces
+skeleton `## I.` … `## Кода`; **no LaTeX math**; a **README entry** links the file. Across **all**
+numbered installments it also checks **cross-reference loci**: an explicit `§NN, IV`, `§NN, II.4`,
+`§NN, II и VIII` or `§NN, III–IV` must name rendered headings that exist in installment NN, with
+Roman labels matched literally and fenced code, HTML comments and inline code ignored on both
+sides. This needs the same parser as the abstract check. Without it both checks print `SKIPPED`
+(the skip alone does not fail the run), so read the receipt: it must show `abstract check: markdown-it
+(precise)` and `cross-reference check: markdown-it …`. The check proves only that the heading
+exists. It does not check other locators (`§NN`, `§§33, 34`, `§NN Кода`, the letter in
+`§04, II.B`) or what the target says: verify those and every claim about a sibling against the
+passage. The checker also enforces
 the **canon denylist** (`tools/canon-denylist.json`) across installments **and** the README — locked
 terms like «степенное отношение», «дом/седалище» (→ «средоточие»), «впечатлительный», stray `ℏ` fail
 mechanically. Wire it to run on every commit: `git config core.hooksPath .githooks` (runs the
@@ -358,7 +391,10 @@ for($i=0;$i -lt $e.Count;$i++){
 
 ## 3 — Consistency & fidelity
 
-- Cross-references (§NN threads, ordinal counts) accurate against the cited installments.
+- Cross-references (§NN threads, ordinal counts) accurate against the cited installments. The
+  gate proves that a listed locus exists; the reviewer proves that it says what is claimed: for a claim
+  *about* a sibling, open the cited locus, record the passage, the step it establishes, and what
+  it leaves open, and compare that with the citing sentence.
 - Scientific-claim scope preserved per Attribution and critique above; no restored scientific
   immunity or silently strengthened English criticism.
 
@@ -383,7 +419,9 @@ Severity tracks **what the reader loses**, not how formal the defect is.
    uncommitted work), full-file or changed-span scope, and checks actually run (incl. EN↔RU mirror).
    Label a bounded recheck as such, not as a fresh full-file pass; identify who rechecked any
    late edits.
-3. **Findings** — grouped by severity, each marked *fix* or *hold (rationale)*.
+3. **Findings** — grouped by severity, each marked *fix* or *hold (rationale)*. A finding that
+   rests on what a source says names the witness and locus actually read; otherwise it is a
+   Question.
    Preserve the original finding and the reason for a retraction or severity change. Distinguish
    raw reviewer counts from deduplicated, adjudicated findings.
 4. **Questions** — judgment calls for the author.

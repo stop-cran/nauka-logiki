@@ -26,14 +26,16 @@ authorizing the next — **never batch ahead**.
 checklist, false-friend watchlist, severity rubric, and critique loop). A review is for
 **fidelity of the thought, attribution, and Russian readability** — above all for a line that
 asserts what its English counterpart was rewritten to deny. The mechanical gates already prove
-parity, references, and line counts, so don't spend a round re-deriving them, and don't report a
+parity, README filename entries, the listed `§NN, IV`-style heading loci (when `markdown-it` is
+available), and line counts, so don't spend a round re-deriving them, and don't report a
 finding whose whole content is a preferred synonym. Run the mechanical gate
 before submitting: `node tools/check-synopsis.js` (resolves `markdown-it` from the sibling
 `science-of-logic` repo if not installed locally). The `translation-reviewer-gpt`,
 `translation-reviewer-claude`, and `translation-reviewer-gemini` custom agents in `.github/agents/`
 form the default independent panel: **GPT 6.3 Astra, Claude Opus 5.5, and Gemini 4 Carbon**.
 Use all three for the first breadth pass on the same frozen EN/RU pair; use bounded rechecks
-after fixes. Routing and the local review-value record are specified in `REVIEW.md`.
+after fixes. In the Copilot app, run each reviewer as its own nested child session so the author
+can inspect it. Routing and the local review-value record are specified in `REVIEW.md`.
 Author-authorized supplements or recovery from an unfinished broad review can use
 [Bounded facet reviews](../REVIEW.md#bounded-facet-reviews) and the model-neutral
 `translation-reviewer-{argument,language,sources,science}` prompts. This is not an automatic

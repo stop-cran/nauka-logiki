@@ -13,6 +13,8 @@ If the frozen inputs or scope are missing, report that gap to the coordinator ra
   Preserve distinctions between textual attribution, local warrant, our reconstruction, and judgment.
 - Read the relevant continuation and cited sibling context. Check for strengthened negatives,
   altered agency, lost qualifications, and claims the settled English was rewritten to deny.
+  Check that the Russian neither widens nor narrows the English subject (a scope marker dropped,
+  or a pronoun that carries a narrow claim into a wide one).
 - Apply `ГЛОССАРИЙ.md` where a genuine categorial distinction carries the argument; a shared
   word alone is not proof of a category error.
 - A faithful translation of a questionable English claim is not a mistranslation. Route the
