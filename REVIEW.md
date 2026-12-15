@@ -260,8 +260,9 @@ transcription matching. The shared policy is in
   (06:11 vs 27:107) and a two-part procedure whose second term drifted (25:119 vs 27:39).
   Neither is visible from the English side or from any gate.
 - **When a synced change alters what an installment asserts, list its inbound citations.**
-  `node tools/list-inbound.js NN` prints every sentence in the other installments, the essays and
-  the README that cites §NN or links its file. Each must mirror the English counterpart's repair,
+  `node tools/list-inbound.js NN` prints the sentences in the other installments, the essays and
+  the README that cite §NN or link its file (a candidate list: a § number right after a known
+  source title such as *НЛ* or *Энц.* is skipped; see the English REVIEW.md). Each must mirror the English counterpart's repair,
   or have been checked and found to need none; a stale inbound report is the English §04:120
   Blocker of the §27 round over again.
 - **A reviewer can be right that the Russian reads badly and wrong to change it**, when the
@@ -308,14 +309,17 @@ Run from the repo root:
 npx -y -p markdown-it@14 node tools/check-synopsis.js
 ```
 
-The checker resolves `markdown-it` locally, from the sibling `science-of-logic` repo, or from the
-package npx installed, and prints `markdown-it: <version> from <path>`; a plain
-`node tools/check-synopsis.js` works when either of the first two is present.
+The checker tries the package npx installed first, then a local or `NODE_PATH` install, then the
+sibling `science-of-logic` repo, and prints the one selected as `markdown-it: <version> from
+<path>`, with an advisory if it is not the pinned major 14; a plain `node tools/check-synopsis.js`
+works when one of the last two is present.
 
 For every Section III installment (NN ≥ 10) it checks: **abstract = a single outer `<em>` span**
-(a trailing `**bold**` term or stray `*` dropping outside the span is the usual cause); section
-skeleton `## I.` … `## Кода`; **no LaTeX math**; a **README entry** links the file. Across **all**
-numbered installments it also checks **cross-reference loci**: an explicit `§NN, IV`, `§NN, II.4`,
+(a trailing `**bold**` term or stray `*` dropping outside the span is the usual cause; a title
+nested in the italic abstract renders roman between spans, which is allowed, and a roman run of
+more than six words is printed as an advisory); section skeleton `## I.` … `## Кода`. For every
+numbered installment: **no LaTeX math**; a **README entry** is a Markdown link to the file (a bare
+file name does not count). Across **all** numbered installments it also checks **cross-reference loci**: an explicit `§NN, IV`, `§NN, II.4`,
 `§NN, II и VIII` or `§NN, III–IV` must name rendered headings that exist in installment NN, with
 Roman labels matched literally and fenced code, HTML comments and inline code ignored on both
 sides. This needs the same parser as the abstract check. Without it both checks print `SKIPPED`
@@ -329,7 +333,9 @@ the **canon denylist** (`tools/canon-denylist.json`) across installments **and**
 terms like «степенное отношение», «дом/седалище» (→ «средоточие»), «впечатлительный», stray `ℏ` fail
 mechanically. Lines marked `?` are **advisories** and do not fail the run: a rule marked
 `"advisory": true` flags wording that is usually a defect but can be legitimate, such as narrating
-the corpus's own repair («в прежней редакции», «свод прежде называл»). Read each and decide. Wire it to run on every commit: `git config core.hooksPath .githooks` (runs the
+the corpus's own repair («в прежней редакции», «свод прежде называл»); the rule wants the corpus
+or «мы» as subject, so Hegel's edition history is not matched, and it misses other phrasings.
+Read each and decide. Wire it to run on every commit: `git config core.hooksPath .githooks` (runs the
 committed `.githooks/pre-commit`).
 
 **Плюс разбор зеркальности — чекер его не делает.** Строки соответствуют английскому 1:1, поэтому
