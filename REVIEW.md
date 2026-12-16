@@ -34,6 +34,11 @@ A faithful rendering of a questionable English claim is **not** a mistranslation
 problem, or an improvement discovered in translation, for English review with the paired
 passages. Do not silently correct the argument in Russian.
 
+Russian-only notes may document edition-specific wording or provenance when they explain a
+translation choice. Route new evidence or an interpretive gloss for English review when it
+changes the reader's grounds, scope or inferential steps; if accepted, reflect the change in
+English and keep the Russian aligned.
+
 ## The critique loop
 
 Translate only settled, authorized English. Review the frozen EN/RU pair with the full
